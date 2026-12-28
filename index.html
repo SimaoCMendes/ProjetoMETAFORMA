@@ -76,9 +76,19 @@ nav{gap:0}header nav button{padding:11px 18px 11px 15px;border-left:3px solid tr
 .lh figcaption{position:absolute;left:28px;bottom:20px;color:#fff;font-size:13px;text-shadow:0 1px 8px #000a}
 .plus{position:absolute;right:0;bottom:0;width:230px;height:170px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:26px 16px 20px;background:#f3ece2;color:var(--fg);border-radius:34px 0 0 0;font-size:14px}.plus i{font:300 56px/1 Jost,sans-serif;font-style:normal;transition:transform .5s}.plus:hover i{transform:rotate(90deg)}
 .plus:before,.plus:after{content:"";position:absolute;width:34px;height:34px;background:radial-gradient(circle at 0 0,#0000 33px,#f3ece2 34px)}.plus:before{right:0;top:-34px}.plus:after{left:-34px;bottom:0}
+
+/* Hover: vidro fumado escuro e transparente */
+.plus{transition:background .35s ease,color .35s ease,backdrop-filter .35s ease}
+.plus:hover{background:rgba(42,29,20,.10);color:#f3ece2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.plus:hover:before,.plus:hover:after{background:radial-gradient(circle at 0 0,#0000 33px,rgba(42,29,20,.30) 34px)}
 @media(max-width:760px){.lh{padding:10px;gap:12px}.lt{grid-template-columns:1fr;gap:12px;padding:6px 8px 0}.ln{justify-content:flex-start}.side p{margin-top:10px}.lh figure{border-radius:30px;min-height:440px}.lh figure img{object-position:70% 60%}.lh figcaption{top:16px;left:20px;bottom:auto}.plus{width:170px;height:124px;padding:14px 10px;font-size:13px}.plus i{font-size:40px}}
 .lh figure{flex:none;min-height:0;aspect-ratio:1344/756;width:100%;max-width:1344px;margin:0 auto}.lh figure img{object-position:50% 50%}
 @media(max-width:760px){.lh figure{aspect-ratio:auto;min-height:0;overflow:visible;border-radius:0}.lh figure img{position:static;height:auto;aspect-ratio:1/1;border-radius:26px;object-position:48% 50%}.lh figcaption{display:block;position:static;color:var(--fg);text-shadow:none;margin:10px 8px}.plus{position:static;width:100%;height:auto;flex-direction:row;justify-content:center;gap:12px;border-radius:99px;background:#fffdf9;padding:12px}.plus:before,.plus:after{display:none}.plus i{font-size:28px}}
+
+@media(max-width:760px){.lh{padding:10px;gap:12px}.lt{grid-template-columns:1fr;gap:12px;padding:6px 8px 0}.ln{justify-content:flex-start}.side p{margin-top:10px}.lh figure{border-radius:30px;min-height:440px}.lh figure img{object-position:70% 60%}.lh figcaption{top:16px;left:20px;bottom:auto}.plus{width:170px;height:124px;padding:14px 10px;font-size:13px}.plus i{font-size:40px}}
+.lh figure{flex:none;min-height:0;aspect-ratio:1344/756;width:100%;max-width:1344px;margin:0 auto}.lh figure img{object-position:50% 50%}
+@media(max-width:760px){.lh figure{aspect-ratio:auto;min-height:0;overflow:visible;border-radius:0}.lh figure img{position:static;height:auto;aspect-ratio:1/1;border-radius:26px;object-position:48% 50%}.lh figcaption{display:block;position:static;color:var(--fg);text-shadow:none;margin:10px 8px}.plus{position:static;width:100%;height:auto;flex-direction:row;justify-content:center;gap:12px;border-radius:99px;background:#fffdf9;padding:12px}.plus:before,.plus:after{display:none}.plus i{font-size:28px}}
+
 
 /* Cursor personalizado Metaforma — apenas dispositivos com rato/trackpad */
 @media (hover:hover) and (pointer:fine) {
@@ -938,6 +948,31 @@ document.querySelectorAll("[data-to]").forEach(b=>b.onclick=()=>document.querySe
       cursor.classList.remove('is-visible');
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
+    }
+  });
+})();
+</script>
+
+<!-- Proteção básica contra acções de guardar imagens (não impede capturas de ecrã ou cópias técnicas) -->
+<style id="metaforma-image-protection">
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+</style>
+<script id="metaforma-image-protection-script">
+(() => {
+  // Impede o menu de contexto e o arrastamento directamente sobre imagens.
+  document.addEventListener('contextmenu', (event) => {
+    if (event.target && event.target.closest('img')) {
+      event.preventDefault();
+    }
+  });
+
+  document.addEventListener('dragstart', (event) => {
+    if (event.target && event.target.closest('img')) {
+      event.preventDefault();
     }
   });
 })();
