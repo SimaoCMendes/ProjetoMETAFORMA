@@ -830,7 +830,7 @@ function draw(){const d=r*(1+.4*ex.value),t=new T.Vector3(cx[0],cx[1]+150*ex.val
 function fit(){const w=innerWidth,h=innerHeight;R.setSize(w,h);C.aspect=w/h;const land=h<=500&&w>h;
 if(w>760&&!land&&!(w<=1366&&matchMedia("(pointer:coarse)").matches)&&w>1100){C.setViewOffset(w,h,-110,30,w,h);r=cx[2]*1.2*Math.max(1,1.2/C.aspect)}else{
 const hd=document.querySelector("header").getBoundingClientRect(),ft=document.querySelector("footer").getBoundingClientRect(),side=hd.width<w*.6,x0=side?hd.right:0,y0=side?0:hd.bottom,fw=w-x0,fh=Math.max(120,ft.top-y0),[mw,mh]={modulo:[950,700],conjunto:[1900,1200],estante:[2300,1500]}[key];
-r=Math.max(mw*h/(.536*fw),mh*h/(.536*fh))*(w>=700?1.18:1);C.setViewOffset(w,h,w/2-(x0+w)/2,h/2-(y0+fh/2),w,h)}C.updateProjectionMatrix()}
+r=Math.max(mw*h/(.536*fw),mh*h/(.536*fh))*(w>=700?1.18:land?1:1.12);C.setViewOffset(w,h,w/2-(x0+w)/2,h/2-(y0+fh/2),w,h)}C.updateProjectionMatrix()}
 const pt=new Map,c=R.domElement;c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pt.set(e.pointerId,e)};c.onpointerup=c.onpointercancel=e=>pt.delete(e.pointerId);
 c.onpointermove=e=>{const o=pt.get(e.pointerId);if(!o)return;if(pt.size==1){th-=(e.clientX-o.clientX)*.008;ph=Math.min(1.55,Math.max(.15,ph-(e.clientY-o.clientY)*.008))}else{const q=[...pt.values()].find(a=>a.pointerId!=e.pointerId),h=a=>Math.hypot(a.clientX-q.clientX,a.clientY-q.clientY);r=Math.min(20000,Math.max(800,r*h(o)/Math.max(1,h(e))))}pt.set(e.pointerId,e);draw()};
 c.addEventListener("wheel",e=>{e.preventDefault();r=Math.min(20000,Math.max(800,r*(1+e.deltaY*.001)));draw()},{passive:false});
@@ -1020,4 +1020,133 @@ button,#play,#med{touch-action:manipulation}#play,#med,#back,.cta,#lb button{min
 </div>
 <script id="metaforma-ar-script">
 (()=>{const modal=document.getElementById('ar-modal'),open=document.getElementById('ar-open'),close=document.getElementById('ar-close'),viewer=document.getElementById('metaforma-viewer'),native=document.getElementById('ar-launch-native'),spec=document.getElementById('ar-spec'),choices=[...document.querySelectorAll('[data-ar-model]')];if(!modal||!viewer)return;const models={simple:{src:'models/METAFORMA_modulos_textura_pecan.glb',alt:'Módulo de arrumação METAFORMA em madeira Pecan',spec:'Módulo simples · 680 × 420 × 480 mm'},desk:{src:'models/METAFORMA_mesa_pecan_textura_alinhada.glb',alt:'Módulo de mesa METAFORMA em madeira Pecan',spec:'Módulo de mesa · modelo 3D fornecido'}};let current='simple';function select(k){current=k;viewer.src=models[k].src;viewer.alt=models[k].alt;spec.innerHTML=models[k].spec+'<br>Escala real 1:1 na experiência AR.';choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arModel===k)));}function launch(){if(typeof viewer.activateAR==='function')viewer.activateAR();else viewer.dispatchEvent(new Event('click'));}function show(){modal.hidden=false;document.body.style.overflow='hidden';close.focus()}function hide(){modal.hidden=true;document.body.style.overflow='';open.focus()}open?.addEventListener('click',show);close?.addEventListener('click',hide);modal.addEventListener('click',e=>{if(e.target===modal)hide()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)hide()});choices.forEach(b=>b.addEventListener('click',()=>select(b.dataset.arModel)));native.addEventListener('click',launch);select('simple');})();
+</script>
+<style id="metaforma-3d-mobile">
+@media (max-width:699px) and (min-height:501px){
+header{left:0;right:0;top:0;width:auto;max-height:none;overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-width:0 0 1px;border-radius:0 0 18px 18px}
+header h1{grid-area:1/1;margin:0;font-size:18px;align-self:end}
+header #back{grid-area:2/1;justify-self:start;align-self:start;margin:-6px 0 0;min-height:28px;padding:0;font-size:12px}
+header #ar-open{grid-area:1/2/3/3;align-self:center;width:auto;margin:0;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;font-size:12.5px}
+header #ar-open span{font-size:15px}
+header nav[aria-label="Móvel"]{grid-area:3/1/4/3;display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:0;padding:3px;border-radius:12px;background:var(--line)}
+header nav[aria-label="Móvel"] button{min-height:38px;padding:4px 8px;border:0;border-radius:9px;text-align:center}
+header nav[aria-label="Ambientes"]{grid-area:4/1/5/3;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -12px;padding:0 12px;scrollbar-width:none}
+header nav[aria-label="Ambientes"]::-webkit-scrollbar{display:none}
+header nav[aria-label="Ambientes"] button{flex:1 0 auto;min-height:38px;padding:4px 14px;border-radius:99px;text-align:center}
+footer{left:0;right:0;bottom:0;transform:none;width:auto;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;padding:12px 14px calc(10px + env(safe-area-inset-bottom,0px));border-width:1px 0 0;border-radius:18px 18px 0 0}
+footer #cap{grid-area:1/1/2/3;align-self:center;min-height:2.8em;display:flex;align-items:center;font-size:12.5px;line-height:1.35}
+footer #med{grid-area:1/3!important;justify-self:end!important;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px}
+footer #play{grid-area:2/1;min-width:116px;min-height:44px;border-radius:99px}
+footer #st{grid-area:2/2/3/4}
+footer label{grid-area:3/1/4/4;gap:14px;padding-top:6px}
+button{-webkit-tap-highlight-color:transparent}
+
+#ar-modal{padding:0;place-items:stretch}
+.ar-dialog{box-sizing:border-box;width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.ar-dialog>*{flex:none}
+.ar-top{gap:10px}
+.ar-kicker{font-size:9px;letter-spacing:.14em}
+.ar-top .ar-title{display:block;margin:4px 0;font-size:22px;line-height:1.15;color:#29251f}
+.ar-sub{margin:4px 0 0;font-size:12px;line-height:1.45}
+.ar-close{width:40px;height:40px;padding:0;text-align:center}
+.ar-controls{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:10px 0;padding:3px;border-radius:12px;background:#e8e1d7}
+.ar-choice{min-height:40px;border:0;border-radius:9px;text-align:center}
+.ar-dialog>.ar-view{flex:1 0 260px;height:auto;min-height:260px;border-radius:18px}
+.ar-view model-viewer{position:absolute;inset:0;min-height:0}
+.ar-hint{left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:99px}
+.ar-bottom{flex-direction:column;gap:8px;margin-top:10px}
+.ar-spec{text-align:center}
+.ar-action{width:100%;min-height:48px;border-radius:99px;font-size:13px;text-align:center}
+.ar-note{margin:8px 0 0;font-size:10px;line-height:1.4;text-align:center}
+/* visual claro */
+body>canvas:first-child{background:linear-gradient(160deg,#e9e3da,#f7f5f1)}
+header,footer{--fg:#29251f;--panel:#f6f3ee;--mute:#746b61;--line:#29251f1a;--wood:#80664e;--on:#fff;color:var(--fg);color-scheme:light}
+header{background:#f6f3ee;border:0;border-radius:0;row-gap:10px;padding-left:16px;padding-right:16px}
+header h1{font-size:20px;letter-spacing:-.02em}
+header #ar-open{background:var(--wood);border-color:var(--wood);color:#fff;border-radius:3px;min-height:40px}
+header nav[aria-label="Móvel"]{display:flex;gap:8px;padding:0;background:none}
+header nav[aria-label="Móvel"] button{border:1px solid #cfc5b8;border-radius:2px}
+header nav[aria-label="Móvel"] button[aria-pressed=true]{border-color:var(--fg)}
+header nav[aria-label="Ambientes"]{margin:0 -16px;padding:0 16px;gap:18px;border-bottom:1px solid var(--line)}
+header nav[aria-label="Ambientes"] button{min-height:36px;padding:0;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--mute);background:none}
+header nav[aria-label="Ambientes"] button[aria-pressed=true]{background:none;color:var(--fg);border-color:var(--fg)}
+footer{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:10px 14px;border:1px solid #e0d8ce;border-radius:8px;background:#f6f3eef2;gap:4px 12px}
+footer #med{min-height:32px;border:1px solid #cfc5b8;border-radius:2px;background:none;color:var(--mute)}
+footer #med[aria-pressed=true]{background:#29251f;border-color:#29251f;color:#f6f3ee}
+footer #play{min-height:40px;border-radius:2px;background:#29251f;color:#f6f3ee}
+footer label{border-top:1px solid var(--line)}
+/* botões em vidro fumado, como na landing page */
+header #ar-open,header nav[aria-label] button,footer #play,footer #med{border:1px solid #ffffffb3;border-radius:99px;background:rgba(42,29,20,.10);color:#29251f;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+header nav[aria-label="Ambientes"]{gap:8px;border:0}
+header nav[aria-label="Ambientes"] button{min-height:38px;padding:4px 14px}
+header nav[aria-label] button[aria-pressed=true],footer #med[aria-pressed=true]{border-color:#ffffff59;background:rgba(42,29,20,.72);color:#f3ece2}
+footer{border-color:#ffffffb3;border-radius:24px;background:rgba(255,253,249,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ar-choice,.ar-dialog .ar-action{border:1px solid #ffffffb3;border-radius:99px;background:rgba(42,29,20,.10);color:#29251f}
+.ar-choice[aria-pressed=true]{background:rgba(42,29,20,.72);color:#f3ece2}
+.ar-controls{background:none;padding:0;gap:8px}
+}
+</style>
+<style id="metaforma-3d-cores">
+/* mesmas cores do telemóvel em ecrãs maiores */
+@media (min-width:700px),(max-height:500px){
+body>canvas:first-child{background:linear-gradient(160deg,#e9e3da,#f7f5f1)}
+header,footer{--fg:#29251f;--panel:#f6f3ee;--mute:#746b61;--line:#29251f1a;--wood:#80664e;--on:#fff;color:var(--fg);color-scheme:light;border:1px solid #ffffffb3;border-radius:24px;background:rgba(255,253,249,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header h2{color:var(--mute);border:0}
+header nav[aria-label]{gap:6px;padding:0 10px}
+header #ar-open{width:calc(100% - 20px);margin:14px 10px 4px}
+header #ar-open,header nav[aria-label] button,footer #play,footer #med,.ar-choice,.ar-dialog .ar-action{border:1px solid #ffffffb3;border-radius:99px;background:rgba(42,29,20,.10);color:#29251f;text-align:center}
+header #ar-open:hover,header nav[aria-label] button:hover,footer #play:hover,footer #med:hover,.ar-choice:hover,.ar-dialog .ar-action:hover{background:rgba(42,29,20,.2)}
+header nav[aria-label] button[aria-pressed=true],footer #med[aria-pressed=true],.ar-choice[aria-pressed=true]{border-color:#ffffff59;background:rgba(42,29,20,.72);color:#f3ece2}
+}
+</style>
+<style id="metaforma-3d-escuro">
+header #tema{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:10px;width:40px;height:40px;min-height:40px;padding:0;border:1px solid #ffffffb3;border-radius:50%;background:rgba(42,29,20,.10);color:var(--fg);font-size:18px;line-height:1;text-align:center}
+@media (max-width:699px) and (min-height:501px){
+header{grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px}
+header #tema{position:static;grid-area:1/3/3/4;align-self:center}
+header nav[aria-label="Móvel"]{grid-area:3/1/4/-1}
+header nav[aria-label="Ambientes"]{grid-area:4/1/5/-1}
+}
+html.m3d-dark body>canvas:first-child{background:linear-gradient(160deg,#2b2723,#181614)}
+html.m3d-dark header,html.m3d-dark footer{--fg:#f3ece2;--panel:#1f1c1a;--mute:#b5a99c;--line:#ffffff22;color:var(--fg);color-scheme:dark;border-color:#ffffff1f;background:rgba(31,28,26,.72)}
+html.m3d-dark header #tema,html.m3d-dark header #ar-open,html.m3d-dark header nav[aria-label] button,html.m3d-dark footer #play,html.m3d-dark footer #med,html.m3d-dark .ar-choice,html.m3d-dark .ar-dialog .ar-action{border-color:#ffffff26;background:rgba(243,236,226,.10);color:#f3ece2}
+html.m3d-dark header nav[aria-label] button[aria-pressed=true],html.m3d-dark footer #med[aria-pressed=true],html.m3d-dark .ar-choice[aria-pressed=true]{background:rgba(243,236,226,.88);color:#29251f}
+html.m3d-dark .ar-dialog{background:#1f1c1a;color:#f3ece2;color-scheme:dark}
+html.m3d-dark .ar-dialog .ar-title,html.m3d-dark .ar-close{color:#f3ece2}
+html.m3d-dark .ar-close{border-color:#ffffff33}
+html.m3d-dark .ar-dialog :is(.ar-kicker,.ar-sub,.ar-spec,.ar-note){color:#b5a99c}
+html.m3d-dark .ar-view{background:linear-gradient(145deg,#332e29,#221f1c);border-color:#ffffff1f}
+html.m3d-dark .ar-hint{background:#1f1c1ae6;color:#e5dbcf}
+</style>
+<script id="metaforma-3d-tema">
+(()=>{const h=document.querySelector('header'),r=document.documentElement,b=document.createElement('button');b.id='tema';b.type='button';
+const set=d=>{r.classList.toggle('m3d-dark',d);b.textContent=d?'☀︎':'☾︎';b.setAttribute('aria-pressed',d);b.setAttribute('aria-label',d?'Mudar para modo claro':'Mudar para modo escuro');b.title=b.getAttribute('aria-label')};
+let d=false;try{d=localStorage.getItem('metaforma-tema')==='escuro'}catch(e){}
+h.querySelector('h1').after(b);set(d);
+b.onclick=()=>{d=!d;set(d);try{localStorage.setItem('metaforma-tema',d?'escuro':'claro')}catch(e){}};
+dispatchEvent(new Event('resize'))})();
+</script>
+<style id="metaforma-ar-pc">
+.ar-dialog .ar-title{display:block;color:#29251f}
+html.m3d-dark .ar-dialog .ar-title{color:#f3ece2}
+#ar-aviso{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:10001;padding:12px 22px;border:1px solid #ffffff59;border-radius:99px;background:rgba(42,29,20,.88);color:#f3ece2;font-size:14px;white-space:nowrap;backdrop-filter:blur(8px)}
+#ar-aviso[hidden]{display:none}
+</style>
+<script id="metaforma-ar-pc-script">
+(()=>{const movel=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);if(movel)return;
+const a=document.createElement('div');a.id='ar-aviso';a.setAttribute('role','status');a.hidden=true;document.body.append(a);let t;
+document.addEventListener('click',e=>{if(!e.target.closest('#ar-open'))return;e.preventDefault();e.stopImmediatePropagation();a.hidden=false;a.textContent='Só disponível em iOS ou Android';clearTimeout(t);t=setTimeout(()=>a.hidden=true,3500)},true)})();
+</script>
+<style id="metaforma-ar-desktop">
+#ar-modal .ar-title{color:#29251f}
+html.m3d-dark #ar-modal .ar-title{color:#f3ece2}
+#ar-aviso{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:10001;padding:12px 22px;border:1px solid #ffffff59;border-radius:99px;background:rgba(42,29,20,.88);color:#f3ece2;font-size:14px;white-space:nowrap}
+#ar-aviso[hidden]{display:none}
+</style>
+<script id="metaforma-ar-desktop-script">
+(()=>{const telemovel=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+if(telemovel)return;
+const aviso=document.createElement('div');aviso.id='ar-aviso';aviso.setAttribute('role','status');aviso.hidden=true;document.body.append(aviso);
+let t;document.addEventListener('click',e=>{if(!e.target.closest('#ar-open'))return;e.stopPropagation();e.preventDefault();
+aviso.hidden=false;aviso.textContent='Só disponível em iOS ou Android';clearTimeout(t);t=setTimeout(()=>aviso.hidden=true,3500)},true)})();
 </script>
