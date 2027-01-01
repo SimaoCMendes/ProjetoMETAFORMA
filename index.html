@@ -1159,9 +1159,12 @@ aviso.hidden=false;aviso.textContent='Só disponível em iOS ou Android';clearTi
 (()=>{const ua=navigator.userAgent,android=/Android/i.test(ua),app=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Line\//i.test(ua),viewer=document.getElementById('metaforma-viewer');
 const ajuda=document.createElement('div');ajuda.id='ar-ajuda';ajuda.setAttribute('role','alert');ajuda.hidden=true;document.body.append(ajuda);ajuda.onclick=()=>ajuda.hidden=true;
 const diz=m=>{ajuda.textContent=m;ajuda.hidden=false};
+let xr=false;if(android&&viewer){viewer.setAttribute('ar-modes','webxr');
+if(navigator.xr)navigator.xr.isSessionSupported('immersive-ar').then(v=>xr=v).catch(()=>{});
+viewer.addEventListener('ar-status',e=>{if(e.detail.status==='failed')diz('Não foi possível iniciar a câmara. Autoriza a câmara e a realidade aumentada para este site no Chrome.')})}
 document.addEventListener('click',e=>{if(!e.target.closest('#ar-launch-native')||!(android||app))return;e.preventDefault();e.stopPropagation();
 if(app){diz(android?'O Instagram não abre a realidade aumentada. No menu ⋮, escolhe abrir no Chrome.':'O Instagram não abre a realidade aumentada. No menu, escolhe abrir no Safari.');
 if(android)location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;end';return}
-const modelo=new URL(viewer.src,location.href).href;
-location.href='intent://arvr.google.com/scene-viewer/1.0?file='+encodeURIComponent(modelo)+'&mode=ar_only&resizable=false#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(location.href)+';end;'},true)})();
+if(!xr){diz('Este telemóvel ou navegador não disponibiliza realidade aumentada. Abre no Chrome, com os Serviços do Google Play para RA atualizados.');return}
+ajuda.hidden=true;viewer.activateAR()},true)})();
 </script>
