@@ -1163,5 +1163,5 @@ document.addEventListener('click',e=>{if(!e.target.closest('#ar-launch-native')|
 if(app){diz(android?'O Instagram não abre a realidade aumentada. No menu ⋮, escolhe abrir no Chrome.':'O Instagram não abre a realidade aumentada. No menu, escolhe abrir no Safari.');
 if(android)location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;end';return}
 const modelo=new URL(viewer.src,location.href).href;
-location.href='intent://arvr.google.com/scene-viewer/1.0?file='+encodeURIComponent(modelo)+'&mode=ar_preferred&resizable=false#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(location.href)+';end;'},true)})();
+location.href='intent://arvr.google.com/scene-viewer/1.0?file='+encodeURIComponent(modelo)+'&mode=ar_only&resizable=false#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(location.href)+';end;'},true)})();
 </script>
